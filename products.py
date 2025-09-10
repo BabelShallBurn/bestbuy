@@ -15,32 +15,61 @@ class Product:
 
 
     def get_quantity(self) -> int:
+        """
+        Returns the available quantity of the product.
+        :return: int
+        """
         return self.quantity
 
 
     def set_quantity(self, quantity):
+        """
+        Sets the available quantity of the product and sets it inactive if quantity is zero.
+        :param quantity: int
+        :return: int
+        """
         self.quantity = quantity
         if self.get_quantity() == 0:
             self.active = False
 
 
     def is_active(self) -> bool:
-        return self.name
+        """
+        check if the product is active or not
+        :return: bool
+        """
+        return self.active
 
 
     def get_price(self) -> float:
+        """
+        gets the price of the product
+        :return: float
+        """
         return self.price
 
 
     def deactivate(self):
+        """
+        deactivates the product.
+        """
         self.active = False
 
 
     def show(self):
+        """
+        prints the product details
+        """
         print(f"{self.name}, Price: {self.price}, Quantity: {self.quantity}")
 
 
     def buy(self, quantity) -> float:
+        """
+        Checks if the product is active or not.
+        Checks if the product is available in the specified quantity.
+        :param quantity: int
+        :return calculated_price: float
+        """
         if not self.is_active():
             raise ValueError("Product is not available.")
         if self.get_quantity() - quantity < 0:
@@ -48,7 +77,8 @@ class Product:
         self.quantity -= quantity
         if self.get_quantity() == 0:
             self.deactivate()
-        return self.get_price() * quantity
+        calculated_price = self.get_price() * quantity
+        return calculated_price
 
 
 # try:
