@@ -47,17 +47,3 @@ class Store:
             product , quantity = item
             total += product.buy(quantity)
         return total
-
-
-
-
-
-# product_list = [products.Product("MacBook Air M2", price=1449.99, quantity=100),
-#                 products.Product("Bose QuietComfort Earbuds", price=249.99, quantity=500),
-#                 products.Product("Google Pixel 7", price=499.99, quantity=250),
-#                ]
-#
-# best_buy = Store(product_list)
-# products = best_buy.get_all_products()
-# print(best_buy.get_total_quantity())
-# print(best_buy.order([(products[0], 1), (products[1], 2)]))

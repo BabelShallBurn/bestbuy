@@ -2,8 +2,8 @@ class Product:
     def __init__(self, name, price, quantity):
         if not name or not price or not quantity:
             raise ValueError("Name and Price and Quantity are required")
-        if not isinstance(price, float):
-            raise TypeError("Price must be a float.")
+        if not isinstance(price, int):
+            raise TypeError("Price must be a int.")
         if not isinstance(quantity, int):
             raise TypeError("Quantity must be a int.")
         if not isinstance(name, str):
@@ -41,10 +41,10 @@ class Product:
         return self.active
 
 
-    def get_price(self) -> float:
+    def get_price(self) -> int:
         """
         gets the price of the product
-        :return: float
+        :return: int
         """
         return self.price
 
@@ -56,19 +56,20 @@ class Product:
         self.active = False
 
 
-    def show(self):
+    def show(self) -> str:
         """
-        prints the product details
+        returns a string with product name, price and quantity available.
+        :return string:
         """
-        print(f"{self.name}, Price: {self.price}, Quantity: {self.quantity}")
+        return f"{self.name}, Price: {self.price}, Quantity: {self.quantity}"
 
 
-    def buy(self, quantity) -> float:
+    def buy(self, quantity) -> int:
         """
         Checks if the product is active or not.
         Checks if the product is available in the specified quantity.
         :param quantity: int
-        :return calculated_price: float
+        :return calculated_price: int
         """
         if not self.is_active():
             raise ValueError("Product is not available.")
@@ -79,21 +80,3 @@ class Product:
             self.deactivate()
         calculated_price = self.get_price() * quantity
         return calculated_price
-
-
-# try:
-#     bose = Product("Bose QuietComfort Earbuds", price="250", quantity=500)
-#     mac = Product("MacBook Air M2", price=1450, quantity=100)
-#
-#     print(bose.buy(50))
-#     print(mac.buy(100))
-#     print(mac.is_active())
-#
-#     bose.show()
-#     mac.show()
-#
-#     bose.set_quantity(1000)
-#     bose.show()
-# except ValueError as e:
-#     print(e)
-
