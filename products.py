@@ -1,17 +1,20 @@
 class Product:
     def __init__(self, name, price, quantity):
-        if not name or not price or not quantity:
-            raise ValueError("Name and Price and Quantity are required")
         if not isinstance(price, int):
             raise TypeError("Price must be a int.")
         if not isinstance(quantity, int):
             raise TypeError("Quantity must be a int.")
         if not isinstance(name, str):
             raise TypeError("Name must be a string.")
+        if not name or not price or not quantity:
+            raise ValueError("Name and Price and Quantity are required")
         self.name = name
         self.price = price
         self.quantity = quantity
-        self.active = True
+        if quantity > 0:
+            self.active = True
+        else:
+            self.active = False
 
 
     def get_quantity(self) -> int:
@@ -47,6 +50,14 @@ class Product:
         :return: int
         """
         return self.price
+
+
+    def active(self):
+        """
+        activates the product.
+        :return:
+        """
+        self.active = False
 
 
     def deactivate(self):
