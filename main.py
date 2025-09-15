@@ -21,7 +21,7 @@ def start(my_store):
             if not user_input.isnumeric():
                 raise ValueError("Please enter a number between 1 and 4.")
             if user_input.isnumeric():
-                if not 0 <= int(user_input) <= 11:
+                if not 0 <= int(user_input) <= 4:
                     raise ValueError("Please enter a number between 1 and 4.")
             if user_input == "1":
                 print_inventory(my_store)
@@ -83,6 +83,9 @@ def place_order(my_store):
             if item_number == "" and quantity == "":
                 total_price += my_store.order(shopping_list)
                 print(f"Order made! Total payment: {total_price}")
+                return
+            if item_number != "" and int(item_number) > len(product_list):
+                raise ValueError("Invalid input.")
                 return
             shopping_list.append((product_list[int(item_number)-1], int(quantity)))
         except ValueError as e:
