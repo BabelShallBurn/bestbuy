@@ -76,16 +76,13 @@ def place_order(my_store):
         try:
             if not item_number.isnumeric() and item_number != "":
                 raise ValueError("Invalid input.")
-                return
             if not quantity.isnumeric() and quantity != "":
                 raise ValueError("Invalid input.")
-                return
+            if item_number != "" and int(item_number) > len(product_list):
+                raise ValueError("Invalid input.")
             if item_number == "" and quantity == "":
                 total_price += my_store.order(shopping_list)
                 print(f"Order made! Total payment: {total_price}")
-                return
-            if item_number != "" and int(item_number) > len(product_list):
-                raise ValueError("Invalid input.")
                 return
             shopping_list.append((product_list[int(item_number)-1], int(quantity)))
         except ValueError as e:
@@ -94,11 +91,15 @@ def place_order(my_store):
 
 
 def main():
-    product_list = [products.Product("MacBook Air M2", price=1450, quantity=100),
-                    products.Product("Bose QuietComfort Earbuds", price=250, quantity=500),
-                    products.Product("Google Pixel 7", price=500, quantity=250)
-                    ]
-    best_buy = store.Store(product_list)
+    try:
+        product_list = [products.Product("MacBook Air M2", price=1450, quantity=100),
+                        products.Product("Bose QuietComfort Earbuds", price=250, quantity=500),
+                        products.Product("Google Pixel 7", price=500, quantity=250)
+                        ]
+
+        best_buy = store.Store(product_list)
+    except TypeError as e:
+        print(f"Error: {e}")
 
     start(best_buy)
 

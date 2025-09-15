@@ -2,6 +2,8 @@ import products
 
 class Store:
     def __init__(self, products):
+        if not isinstance(products, list):
+            raise TypeError("Products needs to be a list.")
         self.products = products
 
     def add_product(self, product):
@@ -10,6 +12,12 @@ class Store:
         :param product: instance of products.Product
         :return:
         """
+        product_list = Store.get_all_products()
+        if not isinstance(product, products.Product):
+            raise TypeError("Product needs to be a product.")
+        for item in product_list:
+            if item.name == product.name:
+                raise ValueError("Product is already in in stock.")
         self.products.append(product)
 
     def remove_product(self, product):
@@ -18,6 +26,13 @@ class Store:
         :param product: instance of products.Product
         :return:
         """
+        product_list = Store.get_all_products()
+        is_in_stock = False
+        for item in product_list:
+            if item.name == product.name:
+                is_in_stock = True
+        if not is_in_stock:
+            raise ValueError("Product not found")
         self.products.remove(product)
 
     def get_total_quantity(self) -> int:
