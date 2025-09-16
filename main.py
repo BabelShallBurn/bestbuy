@@ -98,10 +98,9 @@ def main():
                         ]
 
         best_buy = store.Store(product_list)
+        start(best_buy)
     except TypeError as e:
         print(f"Error: {e}")
-
-    start(best_buy)
 
 
 if __name__ == '__main__':
